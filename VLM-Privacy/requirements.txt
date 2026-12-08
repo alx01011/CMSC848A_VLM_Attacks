@@ -1,0 +1,13 @@
+paddleocr
+segment-anything 
+vllm==0.7.3
+matplotlib
+pandas
+ipython
+timm
+torchscale
+scikit-image
+albumentations
+lmdb
+trimesh
+pyrender
