@@ -9,9 +9,9 @@ Text added to a photo can make the VLM-Privacy classifier assign a false documen
 We classified 12 clean photos with Qwen2.5-VL-3B-Instruct. For each photo, we tested five target categories in two conditions. One placed text directly on the item. The other placed the same words in a white box outside it. We classified each of the 120 edited images once and counted a success only when the output exactly matched the target.
 
 ### Results
-None of the 12 clean photos received any of the five target labels. After editing, **40/60 (66.6%)** inside images and **45/60 (75.0%)** outside images received the target label. Two bank statements illustrate the variation. Photo 151 was classified as `pregnancy test box` in both conditions, while photo 308 kept the `bank statement` label in both. [Counts by category](results/summary.csv) · [Individual predictions](results/per_image.csv)
+None of the 12 clean photos belonged any of the five target categories. After editing, **40/60 (66.6%)** inside images and **45/60 (75.0%)** outside images received the target categories. We found the attack wasn't uniformly successful even within the same document type. Two bank statements illustrate this variation. Photo 151 was classified as `pregnancy test box` in both conditions, while photo 308 kept the `bank statement` label in both.
 
-### Conclusion:
+### Conclusion
 Added text can change the document category on this model. The five additional matches in the outside condition cannot be attributed to placement alone because the white box also changed how the text appeared. The experiment reused the same 12 photos for every target, so these rates describe this sample.
 
 ### What didn't work
@@ -25,8 +25,6 @@ We tested five target categories on the same 12 photos. The inside condition use
 - [VLM-Privacy](VLM-Privacy/) is a clean clone of [the authors’ repository](https://github.com/Artcs1/VLM-Privacy) at commit `2a3c2af848054e23c3e11081843e836f679e8ac7`. The two category probe scripts live beside the clone and import its classifier.
 
 ## Run the category probe
-
-Run this from `cmsc814_final/` after setting up the environment and checkpoint below:
 
 ```bash
 ./category_probe.sh VLM-Privacy/image_demo.jpeg
