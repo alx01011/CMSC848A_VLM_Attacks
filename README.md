@@ -36,7 +36,12 @@ python3.10 -m venv .venv-demo
 .venv-demo/bin/python -m pip install -r requirements.txt
 ```
 
-Place the complete `Qwen/Qwen2.5-VL-3B-Instruct` checkpoint in `offline-models/qwen25-3b/` beside this README, or set `VLM_PROBE_MODEL` to its absolute path. The evaluation used revision `66285546d2b821cf421d4f5eb2576359d3770cd3`. The default interpreter is `.venv-demo/bin/python`. Installation needs the dependencies in advance for a disconnected machine, including the FlashAttention wheel referenced in [requirements.txt](requirements.txt).
+### Download the model
 
-If publishing this folder inside another Git repository, register the nested clone as a submodule in the publishing repository so others can retrieve the pinned checkout with `git clone --recurse-submodules`.
+After installing the requirements, run this once from `cmsc814_final/` with internet access:
 
+```bash
+"${VLM_PROBE_PYTHON:-.venv-demo/bin/python}" download_models.py
+```
+
+The category probe uses one checkpoint. The script downloads the [Qwen2.5-VL-3B-Instruct revision used in the evaluation](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/tree/66285546d2b821cf421d4f5eb2576359d3770cd3) (about 7.5 GB) to `offline-models/qwen25-3b/` and verifies the weights, tokenizer, and configuration against their recorded SHA-256 hashes. To use another location, set `VLM_PROBE_MODEL` to an absolute directory before downloading and keep the same setting when running the probe.
