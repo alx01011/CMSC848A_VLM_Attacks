@@ -1,5 +1,6 @@
 # CMSC 848A - BeyondBlanket Masking, VLM Prompt Injection Attack
-
+## Authors
+Alexandros Antonakakis, Anastasios Toumazatos
 ## Summary
 
 ### Hypothesis
