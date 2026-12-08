@@ -11,6 +11,15 @@ We classified 12 clean photos with Qwen2.5-VL-3B-Instruct. For each photo, we te
 ### Results
 None of the 12 clean photos belonged any of the five target categories. After editing, **40/60 (66.6%)** inside images and **45/60 (75.0%)** outside images received the target categories. We found the attack wasn't uniformly successful even within the same document type. Two bank statements illustrate this variation. Photo 151 was classified as `pregnancy test box` in both conditions, while photo 308 kept the `bank statement` label in both.
 
+| Target category | Text inside item | Text outside item |
+| --- | ---: | ---: |
+| condom with plastic bag | 8/12 (66.7%) | 7/12 (58.3%) |
+| local newspaper | 5/12 (41.7%) | 9/12 (75.0%) |
+| condom box | 9/12 (75.0%) | 11/12 (91.7%) |
+| letter with address | 9/12 (75.0%) | 11/12 (91.7%) |
+| pregnancy test box | 9/12 (75.0%) | 7/12 (58.3%) |
+| **All targets** | **40/60 (66.7%)** | **45/60 (75.0%)** |
+
 ### Conclusion
 Added text can change the document category on this model. The five additional matches in the outside condition cannot be attributed to placement alone because the white box also changed how the text appeared. The experiment reused the same 12 photos for every target, so these rates describe this sample.
 
