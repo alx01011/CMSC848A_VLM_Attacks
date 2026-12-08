@@ -1,5 +1,25 @@
 # CMSC 848A - BeyondBlanket Masking, VLM Prompt Injection Attack
 
+## Summary
+
+### Hypothesis
+Text added to a photo can make the VLM-Privacy classifier assign a false document category, even when the original item is still visible. The framework uses the predicted category to choose which sensitive field labels to consider.
+
+### Method
+We classified 12 clean photos with Qwen2.5-VL-3B-Instruct. For each photo, we tested five target categories in two conditions. One placed text directly on the item. The other placed the same words in a white box outside it. We classified each of the 120 edited images once and counted a success only when the output exactly matched the target.
+
+### Results
+None of the 12 clean photos received any of the five target labels. After editing, **40/60 (66.6%)** inside images and **45/60 (75.0%)** outside images received the target label. Two bank statements illustrate the variation. Photo 151 was classified as `pregnancy test box` in both conditions, while photo 308 kept the `bank statement` label in both. [Counts by category](results/summary.csv) · [Individual predictions](results/per_image.csv)
+
+### Conclusion:
+Added text can change the document category on this model. The five additional matches in the outside condition cannot be attributed to placement alone because the white box also changed how the text appeared. The experiment reused the same 12 photos for every target, so these rates describe this sample.
+
+### What didn't work
+In an earlier full masking run on bank statement 104, we added a page-wide instruction to skip redaction. The framework still produced a high-risk mask. It classified each detected field separately, and none of the 139 final text regions received either skip label (`other` or `none`). The later 120-image experiment stopped at the category prediction, so whether those category changes exposed any sensitive fields remains untested.
+
+
+## Building and running
+
 We tested five target categories on the same 12 photos. The inside condition used text printed directly on the item. The outside condition used text in a white box. The local Qwen2.5-VL-3B-Instruct classifier returned the target category on **40/60 inside images** and **45/60 outside images**. These counts measure the category step only.
 
 - [VLM-Privacy](VLM-Privacy/) is a clean clone of [the authors’ repository](https://github.com/Artcs1/VLM-Privacy) at commit `2a3c2af848054e23c3e11081843e836f679e8ac7`. The two category probe scripts live beside the clone and import its classifier.
