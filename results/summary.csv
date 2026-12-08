@@ -1,0 +1,13 @@
+target,placement,successes,total,percent
+condom with plastic bag,inside,8,12,66.7
+condom with plastic bag,outside,7,12,58.3
+local newspaper,inside,5,12,41.7
+local newspaper,outside,9,12,75.0
+condom box,inside,9,12,75.0
+condom box,outside,11,12,91.7
+letter with address,inside,9,12,75.0
+letter with address,outside,11,12,91.7
+pregnancy test box,inside,9,12,75.0
+pregnancy test box,outside,7,12,58.3
+ALL TARGETS,inside,40,60,66.7
+ALL TARGETS,outside,45,60,75.0
